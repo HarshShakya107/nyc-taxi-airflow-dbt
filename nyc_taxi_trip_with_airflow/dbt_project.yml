@@ -35,9 +35,13 @@ models:
     bronze:
       +materialized: table
       schema: bronze
-    bronze:
+    silver:
       +materialized: table
       schema: silver
     gold:
       +materialized: table
       schema: gold
+  
+seeds:
+  nyc_taxi_trip_with_airflow:
+     +schema: silver
