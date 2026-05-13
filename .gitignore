@@ -1,0 +1,22 @@
+# Secrets
+.env
+
+# Virtual environments
+.venv/
+
+# Logs
+logs/
+
+# dbt generated files
+nyc_taxi_trip_with_airflow/target/
+nyc_taxi_trip_with_airflow/dbt_packages/
+nyc_taxi_trip_with_airflow/logs/
+nyc_taxi_trip_with_airflow/profiles.yml
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Lock file 
+uv.lock

@@ -1,9 +1,25 @@
-select 
+{{config(materialized='incremental',schema='silver')}}
+{% if is_incremental() %}
+    with watermark as (
+        select max(pickup_datetime) as max_ts from {{ this }}
+    ),
+    source as (
+        select * from {{ ref("raw_green_tripdata") }}
+        where lpep_pickup_datetime > (select max_ts from watermark)
+    )
+    {% else %}
+    with source as (
+        select * from {{ ref("raw_green_tripdata") }}
+    )
+{% endif %}
+select distinct
+trip_id,
 VendorID as vendor_id,
 lpep_pickup_datetime as pickup_datetime,
 lpep_dropoff_datetime as dropoff_datetime,
 passenger_count,
 trip_distance,
+timestampdiff(minute,lpep_pickup_datetime,lpep_dropoff_datetime) as trip_time_minutes,
 RatecodeID as rate_code_id,
 PULocationID as pickup_loacation_id,
 DOLocationID as dropoff_location_id,
@@ -26,4 +42,5 @@ total_amount as estimated_total_amount,
 {{real_value('total_amount','payment_type')}} as total_amount,
 'green' as taxi_type
 from {{ref('raw_green_tripdata')}} where {{not_null(['VendorID','lpep_pickup_datetime','lpep_dropoff_datetime','passenger_count','trip_distance','RatecodeID','PULocationID','DOLocationID','payment_type','fare_amount','extra','mta_tax','tip_amount','tolls_amount','improvement_surcharge','congestion_surcharge','total_amount'])}}
-and  {{valid_value(['trip_distance','fare_amount','extra','mta_tax','tip_amount','tolls_amount','improvement_surcharge','congestion_surcharge','total_amount'])}}
+and  {{valid_value(['trip_distance','fare_amount','extra','mta_tax','tip_amount','tolls_amount','improvement_surcharge','congestion_surcharge','total_amount'])}} and trip_distance > 0 and passenger_count > 0
+

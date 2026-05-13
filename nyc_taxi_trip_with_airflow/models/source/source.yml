@@ -3,8 +3,8 @@ sources:
     database: nyc_taxi_trip_project_with_airflow
     schema: source 
     tables:
-      - name: yellow_tripdata_2024_01
-      - name: green_tripdata_2024_01
+      - name: yellow_tripdata
+      - name: green_tripdata
       - name: taxi_zone_lookup
-      - name: fhvhv_tripdata_2024_01
-      - name: fhv_tripdata_2024_01
+      - name: fhvhv_tripdata
+      - name: fhv_tripdata

@@ -1,3 +1,7 @@
-select * from {{ref('clean_yellow_tripdata')}} 
+select distinct 
+vendor_id,pickup_datetime,dropoff_datetime,passenger_count,trip_distance,rate_code_id,pickup_loacation_id,dropoff_location_id,payment_type,estimated_fare_amount,fare_amount,estimated_extra_amount,extra,estimated_mta_tax,mta_tax,estimated_tip_amount,tip_amount,estimated_tolls_amount,tolls_amount,estimated_improvement_surcharge,improvement_surcharge,estimated_congestion_surcharge,congestion_surcharge,estimated_total_amount,total_amount,trip_time_minutes,taxi_type
+from {{ref("clean_yellow_tripdata")}} 
 union all
-select * from {{ref("clean_green_tripdata")}}
+select distinct
+vendor_id,pickup_datetime,dropoff_datetime,passenger_count,trip_distance,rate_code_id,pickup_loacation_id,dropoff_location_id,payment_type,estimated_fare_amount,fare_amount,estimated_extra_amount,extra,estimated_mta_tax,mta_tax,estimated_tip_amount,tip_amount,estimated_tolls_amount,tolls_amount,estimated_improvement_surcharge,improvement_surcharge,estimated_congestion_surcharge,congestion_surcharge,estimated_total_amount,total_amount,trip_time_minutes,taxi_type
+from {{ref("clean_green_tripdata")}}

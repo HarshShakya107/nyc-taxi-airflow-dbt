@@ -1,4 +1,19 @@
-select 
+{{config(materialized='incremental',schema='silver')}}
+{% if is_incremental() %}
+    with watermark as (
+        select max(pickup_datetime) as max_ts from {{ this }}
+    ),
+    source as (
+        select * from {{ ref("raw_fhvhv_tripdata") }}
+        where pickup_datetime > (select max_ts from watermark)
+    )
+    {% else %}
+    with source as (
+        select * from {{ ref("raw_fhvhv_tripdata") }}
+    )
+{% endif %}
+select distinct
+trip_id,
 hvfhs_license_num,
 dispatching_base_num,
 case 
@@ -11,7 +26,7 @@ dropoff_datetime,
 PULocationID as pickup_location_id,
 DOLocationID as dropoff_location_id,
 trip_miles,
-trip_time,
+timestampdiff(minute,pickup_datetime,dropoff_datetime) as trip_time_minutes,
 base_passenger_fare,
 tolls,
 bcf,

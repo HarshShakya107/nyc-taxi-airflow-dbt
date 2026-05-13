@@ -1,0 +1,829 @@
+version: 2
+models:
+  - name: clean_yellow_tripdata
+    columns:
+      - name: vendor_id
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - relationships:
+             arguments:
+              to: ref('vendor')
+              field: VendorID
+              config:
+                severity: warn
+      - name: pickup_datetime
+        tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: dropoff_datetime
+        tests:
+          - not_null: 
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: "> pickup_datetime"
+              config:
+                severity: warn
+      - name: passenger_count
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: "> 0"
+              config:
+                severity: warn
+      - name: trip_distance
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: "> 0"
+              config:
+                severity: warn
+      - name: trip_time_minutes
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">=0"
+              config: 
+                severity: warn
+      - name: rate_code_id
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - accepted_values:
+              values: [1,2,3,4,5,6,99]
+              config:
+                severity: warn
+          - relationships:
+             arguments:
+              to: ref('rate_code')
+              field: RatecodeID
+              config: 
+                severity: warn
+      - name: pickup_loacation_id
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - relationships:
+             arguments:
+              to: ref('clean_raw_taxi_zone_lookup')
+              field: LocationID
+              config:
+                severity: warn
+      - name: dropoff_location_id
+        tests: 
+          - not_null:
+              config:
+                severity: warn
+          - relationships:
+             arguments:
+              to: ref('clean_raw_taxi_zone_lookup')
+              field: LocationID
+              config:
+                severity: warn
+      - name: payment_type
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - accepted_values:
+              values: [0,1,2,3,4,5,6]
+              config:
+                severity: warn
+          - relationships:
+             arguments:
+              to: ref('payment')
+              field: payment_type
+      - name: estimated_fare_amount
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: estimated_extra_amount
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: estimated_mta_tax
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn                            
+      - name: estimated_tip_amount
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: estimated_tolls_amount
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: estimated_improvement_surcharge
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: estimated_total_amount
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: estimated_congestion_surcharge
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn       
+  
+  - name: clean_green_tripdata
+    columns:
+      - name: vendor_id
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - relationships:
+             arguments:
+              to: ref('vendor')
+              field: VendorID
+              config:
+                severity: warn
+      - name: pickup_datetime
+        tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: dropoff_datetime
+        tests:
+          - not_null: 
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: "> pickup_datetime"
+              config:
+                severity: warn
+      - name: passenger_count
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: "> 0"
+              config:
+                severity: warn
+      - name: trip_distance
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: "> 0"
+              config:
+                severity: warn
+      - name: trip_time_minutes
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">=0"
+              config: 
+                severity: warn
+      - name: rate_code_id
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - accepted_values:
+              values: [1,2,3,4,5,6,99]
+              config:
+                severity: warn
+          - relationships:
+             arguments:
+              to: ref('rate_code')
+              field: RatecodeID
+              config: 
+                severity: warn
+      - name: pickup_loacation_id
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - relationships:
+             arguments:
+              to: ref('clean_raw_taxi_zone_lookup')
+              field: LocationID
+              config:
+                severity: warn
+      - name: dropoff_location_id
+        tests: 
+          - not_null:
+              config:
+                severity: warn
+          - relationships:
+             arguments:
+              to: ref('clean_raw_taxi_zone_lookup')
+              field: LocationID
+              config:
+                severity: warn
+      - name: payment_type
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - accepted_values:
+              values: [0,1,2,3,4,5,6]
+              config:
+                severity: warn
+          - relationships:
+             arguments:
+              to: ref('payment')
+              field: payment_type
+      - name: estimated_fare_amount
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: estimated_extra_amount
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: estimated_mta_tax
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn                            
+      - name: estimated_tip_amount
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: estimated_tolls_amount
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: estimated_improvement_surcharge
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: estimated_total_amount
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: estimated_congestion_surcharge
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn       
+
+  - name: clean_fhvhv_tripdata
+    columns: 
+      - name: hvfhs_license_num
+        tests: 
+           - not_null:
+               config:
+                 severity: warn
+      - name: dispatching_base_num
+        tests:
+           - not_null:
+               config:
+                 severity: warn
+      - name: originating_base_num
+        tests: 
+           - not_null:
+               config:
+                 severity: warn
+      - name: request_datetime
+        tests: 
+           - not_null: 
+               config:
+                 severity: warn
+      - name: on_scene_datetime
+        tests:            
+           - not_null:
+               config:
+                 severity: warn
+      - name: pickup_datetime
+        tests: 
+           - not_null:
+               config:
+                 severity: warn
+      - name: dropoff_datetime
+        tests: 
+           - not_null:
+               config:
+                 severity: warn
+           - dbt_utils.expression_is_true:
+               expression: "> pickup_datetime" 
+               config:
+                 severity: warn
+      - name: pickup_location_id
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - relationships:
+             arguments:
+              to: ref('clean_raw_taxi_zone_lookup')
+              field: LocationID
+              config:
+                severity: warn
+      - name: dropoff_location_id
+        tests: 
+          - not_null:
+              config:
+                severity: warn
+          - relationships:
+             arguments:
+              to: ref('clean_raw_taxi_zone_lookup')
+              field: LocationID
+              config:
+                severity: warn
+      - name: trip_miles
+        tests: 
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: "> 0"
+              config:
+                severity: warn
+      - name: trip_time_minutes
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">=0"
+              config: 
+                severity: warn
+      - name: base_passenger_fare
+        tests: 
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: tolls
+        tests: 
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: bcf 
+        tests: 
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: sales_tax
+        tests: 
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: congestion_surcharge
+        tests: 
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: airport_fee
+        tests: 
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: tips
+        tests: 
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: driver_pay
+        tests: 
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+
+  - name: clean_fhv_tripdata
+    columns:
+      - name: dispatching_base_num
+        tests: 
+          - not_null:
+              config:
+                severity: warn
+      - name: pickup_datetime
+        tests: 
+           - not_null:
+               config:
+                 severity: warn
+      - name: dropOff_datetime
+        tests: 
+           - not_null:
+               config:
+                 severity: warn
+           - dbt_utils.expression_is_true:
+               expression: "> pickup_datetime"       
+               config:
+                 severity: warn
+      - name: pickup_location_id
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - relationships:
+             arguments:
+              to: ref('clean_raw_taxi_zone_lookup')
+              field: LocationID
+              config:
+                severity: warn
+      - name: dropoff_location_id
+        tests: 
+          - not_null:
+              config:
+                severity: warn
+          - relationships:
+             arguments:
+              to: ref('clean_raw_taxi_zone_lookup')
+              field: LocationID
+              config:
+                severity: warn
+      - name: Affiliated_base_number
+        tests:
+          - not_null:
+              config:
+                severity: warn
+  - name: clean_raw_taxi_zone_lookup
+    columns:
+      - name: LocationID
+        tests:
+          - not_null:
+               config:
+                 severity: warn 
+      - name: Borough
+        tests:
+          - not_null:
+               config:
+                 severity: warn 
+      - name: Zone 
+        tests: 
+          - not_null: 
+               config:
+                 severity: warn
+      - name: service_zone
+        tests:
+          - not_null:
+               config:
+                 severity: warn
+  - name: combined_tripdata
+    columns:
+      - name: vendor_id
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - relationships:
+             arguments:
+              to: ref('vendor')
+              field: VendorID
+              config:
+                severity: warn
+      - name: pickup_datetime
+        tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: dropoff_datetime
+        tests:
+          - not_null: 
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: "> pickup_datetime"
+              config:
+                severity: warn
+      - name: passenger_count
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: "> 0"
+              config:
+                severity: warn
+      - name: trip_distance
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: "> 0"
+              config:
+                severity: warn
+      - name: trip_time_minutes
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">=0"
+              config: 
+                severity: warn
+      - name: rate_code_id
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - accepted_values:
+              values: [1,2,3,4,5,6,99]
+              config:
+                severity: warn
+          - relationships:
+             arguments:
+              to: ref('rate_code')
+              field: RatecodeID
+              config: 
+                severity: warn
+      - name: pickup_loacation_id
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - relationships:
+             arguments:
+              to: ref('clean_raw_taxi_zone_lookup')
+              field: LocationID
+              config:
+                severity: warn
+      - name: dropoff_location_id
+        tests: 
+          - not_null:
+              config:
+                severity: warn
+          - relationships:
+             arguments:
+              to: ref('clean_raw_taxi_zone_lookup')
+              field: LocationID
+              config:
+                severity: warn
+      - name: payment_type
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - accepted_values:
+              values: [0,1,2,3,4,5,6]
+              config:
+                severity: warn
+          - relationships:
+             arguments:
+              to: ref('payment')
+              field: payment_type
+      - name: estimated_fare_amount
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: estimated_extra_amount
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: estimated_mta_tax
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn                            
+      - name: estimated_tip_amount
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: estimated_tolls_amount
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: estimated_improvement_surcharge
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: estimated_total_amount
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: estimated_congestion_surcharge
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn      
+      - name: fare_amount
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: extra
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: mta_tax
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn                            
+      - name: tip_amount
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: tolls_amount
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: improvement_surcharge
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: total_amount
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn
+      - name: congestion_surcharge
+        tests:
+          - not_null:
+              config:
+                severity: warn
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+              config:
+                severity: warn      
+          

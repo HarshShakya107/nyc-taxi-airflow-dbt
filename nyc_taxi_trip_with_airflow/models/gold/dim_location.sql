@@ -1,0 +1,1 @@
+select * from {{ref("clean_raw_taxi_zone_lookup")}}
